@@ -5,6 +5,7 @@ from asteroid import Asteroid
 from asteroidfield import AsteroidField
 from player import Player
 from shot import Shot
+from explosion import Explosion
 import sys
 
 def main():
@@ -20,6 +21,7 @@ def main():
     Asteroid.containers = (updateables, drawables, asteroids)
     AsteroidField.containers = (updateables,)
     Shot.containers = (updateables, drawables, shots,)
+    Explosion.containers = (updateables, drawables,)
     asteroid_field = AsteroidField()
 
     print("Starting Asteroids!")
@@ -46,7 +48,8 @@ def main():
             for shot in shots:
                 if asteroid.collide_check(shot):
                     asteroid.split(dt)
-                    shot.kill()
+                    if asteroid.radius <= ASTEROID_MIN_RADIUS:
+                        Explosion(asteroid.position.x, asteroid.position.y, 5)
         pygame.display.flip()   # update display
         dt = clock.tick(60) / 1000.0
 
